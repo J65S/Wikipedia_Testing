@@ -1,101 +1,77 @@
-[README.md](https://github.com/user-attachments/files/26581174/README.md)
-# Target.com Selenium Test Suite
-## CEN 4072 Software Testing — Spring 2026 Final Project
+[README.md](https://github.com/user-attachments/files/26581182/README.md)
+# Wikipedia Test Suite — CEN 4072 Software Testing, Spring 2026
 
-**System Under Test:** https://www.target.com  
-**Testing Areas:** Login/Sign-in · Search & Product Browsing · Add to Cart / Cart Management  
-**Team Members:** Student A · Student B  
-
----
-
-## Project Structure
-
-```
-target-tests/
-├── pom.xml                          # Maven build & dependencies
-├── testng.xml                       # Integration suite (all 8 test classes)
-└── src/test/java/com/target/tests/
-    ├── base/
-    │   └── BaseTest.java            # Shared WebDriver setup/teardown
-    ├── pages/                       # Page Object Model classes
-    │   ├── HomePage.java
-    │   ├── LoginPage.java
-    │   ├── SearchResultsPage.java
-    │   ├── ProductPage.java
-    │   └── CartPage.java
-    └── unit/                        # 8 Unit Test Classes
-        ├── HomePageTest.java        # TC-HP-01 to TC-HP-06
-        ├── LoginPageUITest.java     # TC-LP-01 to TC-LP-06
-        ├── LoginNavigationTest.java # TC-LN-01 to TC-LN-06
-        ├── SearchFunctionalityTest  # TC-SF-01 to TC-SF-06
-        ├── SearchEdgeCaseTest.java  # TC-SE-01 to TC-SE-06
-        ├── ProductPageTest.java     # TC-PP-01 to TC-PP-06
-        ├── AddToCartTest.java       # TC-AC-01 to TC-AC-06
-        └── CartManagementTest.java  # TC-CM-01 to TC-CM-06
-```
-
----
+## Project Overview
+Selenium WebDriver + TestNG automation test suite targeting **Wikipedia (en.wikipedia.org)**.
 
 ## Prerequisites
+- Java 11 or higher
+- Maven 3.6+
+- Google Chrome (latest)
 
-| Tool        | Version   | Notes                                  |
-|-------------|-----------|----------------------------------------|
-| Java JDK    | 11+       | Set JAVA_HOME                          |
-| Maven       | 3.8+      | mvn must be on PATH                    |
-| Google Chrome | Latest  | WebDriverManager auto-downloads driver |
+> **Note:** WebDriverManager automatically downloads the correct ChromeDriver — no manual installation needed.
 
----
-
-## Running the Tests
-
-### Run full suite via testng.xml
-```bash
-mvn clean test
+## Project Structure
+```
+wikipedia-tests/
+├── pom.xml
+└── src/
+    └── test/
+        ├── java/wikipedia/
+        │   ├── BaseTest.java              (shared driver setup/teardown)
+        │   ├── HomepageTest.java          (Unit Test 1 - 6 tests)
+        │   ├── SearchTest.java            (Unit Test 2 - 6 tests)
+        │   ├── ArticleNavigationTest.java (Unit Test 3 - 6 tests)
+        │   ├── LanguageSwitchTest.java    (Unit Test 4 - 5 tests)
+        │   ├── LoginPageTest.java         (Unit Test 5 - 6 tests)
+        │   ├── ErrorHandlingTest.java     (Unit Test 6 - 6 tests)
+        │   ├── SidebarNavigationTest.java (Unit Test 7 - 6 tests)
+        │   └── ArticleContentTest.java    (Unit Test 8 - 7 tests)
+        └── resources/
+            └── testng.xml                 (Integration suite config)
 ```
 
-### Run a single test class
+## How to Run
+
+### Run all tests (via testng.xml):
 ```bash
-mvn -Dtest=SearchFunctionalityTest test
+mvn test
 ```
 
-### Run a single test method
+### Run a single test class:
 ```bash
-mvn -Dtest=HomePageTest#testHomepageLoads test
+mvn test -Dtest=SearchTest
 ```
 
----
+### Run with visible browser (remove headless):
+Open `BaseTest.java` and comment out this line:
+```java
+// options.addArguments("--headless=new");
+```
 
-## Test Report
+## Test Classes Summary
 
-After running, TestNG HTML reports are generated at:
+| Class | Area Tested | # Tests |
+|-------|-------------|---------|
+| HomepageTest | Homepage loads, logo, search bar, links | 6 |
+| SearchTest | Search input, results, suggestions | 6 |
+| ArticleNavigationTest | TOC, links, back button, references | 6 |
+| LanguageSwitchTest | ES, FR, DE wikis, language links | 5 |
+| LoginPageTest | Login form UI, validation, error handling | 6 |
+| ErrorHandlingTest | 404 pages, missing article messages | 6 |
+| SidebarNavigationTest | Sidebar links, random article, main page | 6 |
+| ArticleContentTest | Images, infobox, categories, edit links | 7 |
+
+**Total: 48 tests across 8 test classes**
+
+## Automation Constraints Addressed
+- **Cookie/donation banners**: Chrome launched with `--disable-notifications`; tests use robust CSS selectors
+- **Dynamic elements** (search autocomplete): Handled with `WebDriverWait` + `ExpectedConditions`
+- **Headless mode**: Configured for screen-record/CI environments; easily toggled off
+- **Slow page loads**: Implicit waits + explicit waits applied throughout
+
+## Generating TestNG Reports
+After running `mvn test`, HTML reports are generated at:
 ```
 target/surefire-reports/index.html
 ```
-
----
-
-## Automation Constraints & Mitigations
-
-| Constraint       | Description                                    | Mitigation                                     |
-|-----------------|------------------------------------------------|------------------------------------------------|
-| Bot Detection   | Target uses bot-detection on some pages        | ChromeOptions disables automation flags        |
-| Dynamic Elements | Product listings change frequently             | CSS selectors use `data-test` attributes       |
-| Pop-ups/Modals  | Age gate, zip code, cookie banners may appear  | `dismissModalIfPresent()` in BaseTest/HomePage |
-| Cart State      | Cart persists across sessions if logged in     | All tests use a fresh ChromeDriver session     |
-| CAPTCHA         | Login may trigger CAPTCHA for automation       | Tests avoid actual credential submission       |
-
----
-
-## Test Coverage Summary
-
-| Area                  | Test Classes                          | Methods |
-|-----------------------|---------------------------------------|---------|
-| Homepage              | HomePageTest                          | 6       |
-| Login UI              | LoginPageUITest                       | 6       |
-| Login Navigation      | LoginNavigationTest                   | 6       |
-| Search (core)         | SearchFunctionalityTest               | 6       |
-| Search (edge cases)   | SearchEdgeCaseTest                    | 6       |
-| Product Detail Page   | ProductPageTest                       | 6       |
-| Add to Cart           | AddToCartTest                         | 6       |
-| Cart Management       | CartManagementTest                    | 6       |
-| **TOTAL**             | **8 classes**                         | **48**  |
