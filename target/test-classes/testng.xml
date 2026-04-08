@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Wikipedia Test Suite - CEN 4072 Spring 2026" verbose="2" parallel="none">
+
+    <test name="Homepage Tests">
+        <classes>
+            <class name="wikipedia.HomepageTest"/>
+        </classes>
+    </test>
+
+    <test name="Search Tests">
+        <classes>
+            <class name="wikipedia.SearchTest"/>
+        </classes>
+    </test>
+
+    <test name="Article Navigation Tests">
+        <classes>
+            <class name="wikipedia.ArticleNavigationTest"/>
+        </classes>
+    </test>
+
+    <test name="Language Switch Tests">
+        <classes>
+            <class name="wikipedia.LanguageSwitchTest"/>
+        </classes>
+    </test>
+
+    <test name="Login Page Tests">
+        <classes>
+            <class name="wikipedia.LoginPageTest"/>
+        </classes>
+    </test>
+
+    <test name="Error Handling Tests">
+        <classes>
+            <class name="wikipedia.ErrorHandlingTest"/>
+        </classes>
+    </test>
+
+    <test name="Sidebar Navigation Tests">
+        <classes>
+            <class name="wikipedia.SidebarNavigationTest"/>
+        </classes>
+    </test>
+
+    <test name="Article Content Tests">
+        <classes>
+            <class name="wikipedia.ArticleContentTest"/>
+        </classes>
+    </test>
+
+</suite>
