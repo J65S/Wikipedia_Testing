@@ -1,4 +1,4 @@
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/YOUR_USERNAME/YOUR_REPO/badge)](https://scorecard.dev/viewer/?uri=github.com/YOUR_USERNAME/YOUR_REPO)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/J65S/Wikipedia_Testing/badge)](https://scorecard.dev/viewer/?uri=github.com/J65S/Wikipedia_Testing)
 # Wikipedia Test Suite — CEN 4072 Software Testing, Spring 2026
 
 ## Project Overview
